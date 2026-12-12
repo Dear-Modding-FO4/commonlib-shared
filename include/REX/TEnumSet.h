@@ -171,7 +171,7 @@ namespace REX
 		friend constexpr TEnumSet& operator>>=(TEnumSet& a_lhs, TEnumSet a_rhs) noexcept { return a_lhs = a_lhs >> a_rhs; }
 		friend constexpr TEnumSet& operator>>=(TEnumSet& a_lhs, E a_rhs) noexcept { return a_lhs = a_lhs >> a_rhs; }
 
-		friend constexpr TEnumSet& operator~(TEnumSet& a_lhs) noexcept { return a_lhs = ~a_lhs.underlying(); }
+		friend constexpr TEnumSet& operator~(TEnumSet& a_lhs) noexcept { return a_lhs = static_cast<E>(~a_lhs.underlying()); }
 
 	private:
 		U _impl{ 0 };

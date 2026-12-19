@@ -103,9 +103,9 @@ namespace REX
 }
 
 template <class E, class U>
-struct std::hash<TEnum<E, U>>
+struct std::hash<REX::TEnum<E, U>>
 {
-	[[nodiscard]] std::size_t operator()(const TEnum<E, U>& a_value) const noexcept
+	[[nodiscard]] std::size_t operator()(const REX::TEnum<E, U>& a_value) const noexcept
 	{
 		return std::hash<U>()(a_value.underlying());
 	}

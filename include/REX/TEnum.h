@@ -68,7 +68,7 @@ namespace REX
 				[this](E a_value) noexcept { return _impl == static_cast<U>(a_value); });
 		}
 
-		[[nodiscard]] friend constexpr std::strong_ordering operator<=>(TEnum a_lhs, BEnum a_rhs) noexcept
+		[[nodiscard]] friend constexpr std::strong_ordering operator<=>(TEnum a_lhs, TEnum a_rhs) noexcept
 		{
 			return a_lhs._impl <=> a_rhs._impl;
 		}

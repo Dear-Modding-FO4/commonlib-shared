@@ -2,45 +2,47 @@
 
 #include "REX/BASE.h"
 
-namespace Core
+namespace REX
 {
-	template <class E, class U = std::underlying_type_t<E>>
-	class BEnum
+	template <
+		class E,
+		class U = std::underlying_type_t<E>>
+	class TEnum
 	{
 		U _impl{ 0 };
 	public:
 		using enum_type = E;
 		using underlying_type = U;
 
-		static_assert(std::is_enum_v<E>, "BEnum<E, ...> must be an enum");
-		static_assert(std::is_integral_v<U>, "BEnum<..., U> must be an integral");
+		static_assert(std::is_enum_v<E>, "TEnum<E, ...> must be an enum");
+		static_assert(std::is_integral_v<U>, "TEnum<..., U> must be an integral");
 
-		constexpr BEnum() noexcept = default;
-		constexpr BEnum(const BEnum&) noexcept = default;
-		constexpr BEnum(BEnum&&) noexcept = default;
+		constexpr TEnum() noexcept = default;
+		constexpr TEnum(const TEnum&) noexcept = default;
+		constexpr TEnum(TEnum&&) noexcept = default;
 
 		template <class U2>
-		constexpr BEnum(BEnum<E, U2> a_rhs) noexcept :
+		constexpr TEnum(TEnum<E, U2> a_rhs) noexcept :
 			_impl(static_cast<U>(a_rhs.get()))
 		{}
 
-		constexpr BEnum(E a_value) noexcept :
+		constexpr TEnum(E a_value) noexcept :
 			_impl(static_cast<U>(a_value))
 		{}
 
-		~BEnum() noexcept = default;
+		~TEnum() noexcept = default;
 
-		constexpr BEnum& operator=(const BEnum&) noexcept = default;
-		constexpr BEnum& operator=(BEnum&&) noexcept = default;
+		constexpr TEnum& operator=(const TEnum&) noexcept = default;
+		constexpr TEnum& operator=(TEnum&&) noexcept = default;
 
 		template <class U2>
-		constexpr BEnum& operator=(BEnum<E, U2> a_rhs) noexcept
+		constexpr TEnum& operator=(TEnum<E, U2> a_rhs) noexcept
 		{
 			_impl = static_cast<U>(a_rhs.get());
 			return *this;
 		}
 
-		constexpr BEnum& operator=(E a_value) noexcept
+		constexpr TEnum& operator=(E a_value) noexcept
 		{
 			_impl = static_cast<U>(a_value);
 			return *this;
@@ -66,44 +68,44 @@ namespace Core
 				[this](E a_value) noexcept { return _impl == static_cast<U>(a_value); });
 		}
 
-		[[nodiscard]] friend constexpr std::strong_ordering operator<=>(BEnum a_lhs, BEnum a_rhs) noexcept
+		[[nodiscard]] friend constexpr std::strong_ordering operator<=>(TEnum a_lhs, BEnum a_rhs) noexcept
 		{
 			return a_lhs._impl <=> a_rhs._impl;
 		}
-		[[nodiscard]] friend constexpr std::strong_ordering operator<=>(BEnum a_lhs, E a_rhs) noexcept
+		[[nodiscard]] friend constexpr std::strong_ordering operator<=>(TEnum a_lhs, E a_rhs) noexcept
 		{
 			return a_lhs._impl <=> static_cast<U>(a_rhs);
 		}
 
-		friend constexpr bool operator==(BEnum a_lhs, BEnum a_rhs) noexcept { return a_lhs._impl == a_rhs._impl; }
-		friend constexpr bool operator==(BEnum a_lhs, E a_rhs) noexcept { return a_lhs._impl == static_cast<U>(a_rhs); }
-		friend constexpr bool operator==(E a_lhs, BEnum a_rhs) noexcept { return static_cast<U>(a_lhs) == a_rhs._impl; }
-		friend constexpr bool operator!=(BEnum a_lhs, BEnum a_rhs) noexcept { return !(a_lhs == a_rhs); }
-		friend constexpr bool operator!=(BEnum a_lhs, E a_rhs) noexcept { return !(a_lhs == a_rhs); }
-		friend constexpr bool operator!=(E a_lhs, BEnum a_rhs) noexcept { return !(a_lhs == a_rhs); }
+		friend constexpr bool operator==(TEnum a_lhs, TEnum a_rhs) noexcept { return a_lhs._impl == a_rhs._impl; }
+		friend constexpr bool operator==(TEnum a_lhs, E a_rhs) noexcept { return a_lhs._impl == static_cast<U>(a_rhs); }
+		friend constexpr bool operator==(E a_lhs, TEnum a_rhs) noexcept { return static_cast<U>(a_lhs) == a_rhs._impl; }
+		friend constexpr bool operator!=(TEnum a_lhs, TEnum a_rhs) noexcept { return !(a_lhs == a_rhs); }
+		friend constexpr bool operator!=(TEnum a_lhs, E a_rhs) noexcept { return !(a_lhs == a_rhs); }
+		friend constexpr bool operator!=(E a_lhs, TEnum a_rhs) noexcept { return !(a_lhs == a_rhs); }
 
-		constexpr BEnum& operator++() noexcept { _impl = static_cast<U>(_impl + 1); return *this; }
-		constexpr BEnum operator++(int) noexcept { const BEnum tmp(*this); ++(*this); return tmp; }
-		constexpr BEnum& operator--() noexcept { _impl = static_cast<U>(_impl - 1); return *this; }
-		constexpr BEnum operator--(int) noexcept { const BEnum tmp(*this); --(*this); return tmp; }
+		constexpr TEnum& operator++() noexcept { _impl = static_cast<U>(_impl + 1); return *this; }
+		constexpr TEnum operator++(int) noexcept { const TEnum tmp(*this); ++(*this); return tmp; }
+		constexpr TEnum& operator--() noexcept { _impl = static_cast<U>(_impl - 1); return *this; }
+		constexpr TEnum operator--(int) noexcept { const TEnum tmp(*this); --(*this); return tmp; }
 
-		constexpr BEnum& operator|=(E a_rhs) noexcept { _impl |= static_cast<U>(a_rhs); return *this; }
-		constexpr BEnum& operator&=(E a_rhs) noexcept { _impl &= static_cast<U>(a_rhs); return *this; }
-		constexpr BEnum& operator^=(E a_rhs) noexcept { _impl ^= static_cast<U>(a_rhs); return *this; }
-		[[nodiscard]] constexpr BEnum operator|(E a_rhs) const noexcept { return BEnum(static_cast<E>(_impl | static_cast<U>(a_rhs))); }
-		[[nodiscard]] constexpr BEnum operator&(E a_rhs) const noexcept { return BEnum(static_cast<E>(_impl & static_cast<U>(a_rhs))); }
-		[[nodiscard]] constexpr BEnum operator^(E a_rhs) const noexcept { return BEnum(static_cast<E>(_impl ^ static_cast<U>(a_rhs))); }
-		[[nodiscard]] constexpr BEnum operator~() const noexcept { return BEnum(static_cast<E>(~_impl)); }
+		constexpr TEnum& operator|=(E a_rhs) noexcept { _impl |= static_cast<U>(a_rhs); return *this; }
+		constexpr TEnum& operator&=(E a_rhs) noexcept { _impl &= static_cast<U>(a_rhs); return *this; }
+		constexpr TEnum& operator^=(E a_rhs) noexcept { _impl ^= static_cast<U>(a_rhs); return *this; }
+		[[nodiscard]] constexpr TEnum operator|(E a_rhs) const noexcept { return TEnum(static_cast<E>(_impl | static_cast<U>(a_rhs))); }
+		[[nodiscard]] constexpr TEnum operator&(E a_rhs) const noexcept { return TEnum(static_cast<E>(_impl & static_cast<U>(a_rhs))); }
+		[[nodiscard]] constexpr TEnum operator^(E a_rhs) const noexcept { return TEnum(static_cast<E>(_impl ^ static_cast<U>(a_rhs))); }
+		[[nodiscard]] constexpr TEnum operator~() const noexcept { return TEnum(static_cast<E>(~_impl)); }
 	};
 
 	template <class... Args>
-	BEnum(Args...) -> BEnum<std::common_type_t<Args...>, std::underlying_type_t<std::common_type_t<Args...>>>;
+	TEnum(Args...) -> TEnum<std::common_type_t<Args...>, std::underlying_type_t<std::common_type_t<Args...>>>;
 }
 
 template <class E, class U>
-struct std::hash<Core::BEnum<E, U>>
+struct std::hash<TEnum<E, U>>
 {
-	[[nodiscard]] std::size_t operator()(const Core::BEnum<E, U>& a_value) const noexcept
+	[[nodiscard]] std::size_t operator()(const TEnum<E, U>& a_value) const noexcept
 	{
 		return std::hash<U>()(a_value.underlying());
 	}

@@ -1,12 +1,6 @@
 #pragma once
 
 #include "REX/BASE.h"
-#pragma once
-
-#include <algorithm>
-#include <type_traits>
-#include <compare>
-#include <functional>
 
 namespace Core
 {
